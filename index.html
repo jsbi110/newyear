@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-variant-numeric: tabular-nums;
+  }
+  #now {
+    font-size: 4vw;
+    margin-bottom: 1vw;
+  }
+  #t {
+    font-size: 8vw;
+  }
+</style>
+</head>
+<body>
+<div id="now"></div>
+<div id="t"></div>
+<script>
+  const nowEl = document.getElementById('now');
+  const tEl = document.getElementById('t');
+
+  function update() {
+    const now = new Date();
+
+    const Y = now.getFullYear();
+    const M = String(now.getMonth() + 1).padStart(2, '0');
+    const D = String(now.getDate()).padStart(2, '0');
+    const nh = String(now.getHours()).padStart(2, '0');
+    const nm = String(now.getMinutes()).padStart(2, '0');
+    const ns = String(now.getSeconds()).padStart(2, '0');
+    const nms = String(now.getMilliseconds()).padStart(3, '0');
+
+    nowEl.textContent = `${Y}/${M}/${D} ${nh} : ${nm} : ${ns}.${nms}`;
+
+    const target = new Date(Y + 1, 0, 1, 0, 0, 0);
+    const diff = Math.max(0, target - now);
+
+    const d = String(Math.floor(diff / 86400000)).padStart(3, '0');
+    const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    const sec = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    const ms = String(diff % 1000).padStart(3, '0');
+
+    tEl.textContent = `${d} : ${h} : ${m} : ${sec}.${ms}`;
+    requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+</script>
+</body>
+</html>
