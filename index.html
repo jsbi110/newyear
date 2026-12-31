@@ -17,6 +17,8 @@
     align-items: center;
     height: 100vh;
     font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    user-select: none;
   }
   #now {
     font-size: 4vw;
@@ -34,6 +36,17 @@
   const nowEl = document.getElementById('now');
   const tEl = document.getElementById('t');
 
+  let soundOn = false;
+  let lastSec = -1;
+  const tickSound = new Audio('./1.mp3');
+
+  document.body.addEventListener('click', () => {
+    soundOn = !soundOn;
+    if (soundOn) {
+      lastSec = new Date().getSeconds();
+    }
+  });
+
   function update() {
     const now = new Date();
 
@@ -42,8 +55,15 @@
     const D = String(now.getDate()).padStart(2, '0');
     const nh = String(now.getHours()).padStart(2, '0');
     const nm = String(now.getMinutes()).padStart(2, '0');
-    const ns = String(now.getSeconds()).padStart(2, '0');
+    const nsNum = now.getSeconds();
+    const ns = String(nsNum).padStart(2, '0');
     const nms = String(now.getMilliseconds()).padStart(3, '0');
+
+    if (soundOn && nsNum !== lastSec) {
+      lastSec = nsNum;
+      tickSound.currentTime = 0;
+      tickSound.play().catch(() => {});
+    }
 
     nowEl.textContent = `${Y}/${M}/${D} ${nh} : ${nm} : ${ns}.${nms}`;
 
